@@ -117,12 +117,18 @@
     var encodedFullUrl = encodeURIComponent(window.location.href);
 
     var schemes = [
-      { url: 'x-web-search://?' + encodedFullUrl,                       delay: 0    },
-      { url: 'x-safari-https://' + host + pathAndQuery,                 delay: 500  },
-      { url: 'googlechromes://' + host + pathAndQuery,                  delay: 1000 },
-      { url: 'firefox://open-url?url=' + encodedFullUrl,                delay: 1500 },
-      { url: 'microsoft-edge-https://' + host + pathAndQuery,           delay: 2000 },
-      { url: 'brave://open-url?url=' + encodedFullUrl,                  delay: 2500 }
+      // x-safari-https:// — opens the URL directly in Safari (default browser
+      // for ~85% of iOS users). Safe now that we're firing on DOMContentLoaded
+      // rather than in <head>, so it doesn't trigger the blank-page bug.
+      { url: 'x-safari-https://' + host + pathAndQuery,                 delay: 0    },
+      // Chrome
+      { url: 'googlechromes://' + host + pathAndQuery,                  delay: 600  },
+      // Firefox
+      { url: 'firefox://open-url?url=' + encodedFullUrl,                delay: 1200 },
+      // Microsoft Edge
+      { url: 'microsoft-edge-https://' + host + pathAndQuery,           delay: 1800 },
+      // Brave
+      { url: 'brave://open-url?url=' + encodedFullUrl,                  delay: 2400 }
     ];
 
     schemes.forEach(function (s) {
